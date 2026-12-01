@@ -219,15 +219,22 @@
   margin-top: 16px;
 }
 .project-card {
+  display: block;
   padding: 20px;
+
   background: #141616;
+  color: inherit;
+  text-decoration: none;
 
   border: 1px solid rgba(255, 255, 255, 0.06);
-
   border-radius: 18px;
+
+  cursor: pointer;
+
   transition:
     transform 180ms ease,
-    border-color 180ms ease;
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
 .project-card__name {
   margin: 0;
@@ -253,7 +260,17 @@
 
 .project-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(214, 173, 108, 0.18);
+  border-color: rgba(214, 173, 108, 0.35);
+  background-color: #191c1b;
+}
+
+.project-card:active {
+  transform: translateY(0);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid #d6ad6c;
+  outline-offset: 4px;
 }
 
 .agents-grid {
@@ -366,5 +383,14 @@
 
   .stats {
     grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover {
+    transform: none;
   }
 }
