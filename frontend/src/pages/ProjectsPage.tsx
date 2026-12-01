@@ -21,6 +21,7 @@ function ProjectsPage() {
       <div className="projects-grid">
         {filteredProjects.map((project) => (
           <ProjectCard
+            id={project.id}
             key={project.id}
             name={project.name}
             status={project.status}
