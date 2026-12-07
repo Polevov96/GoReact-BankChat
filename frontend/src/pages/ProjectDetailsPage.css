@@ -135,3 +135,118 @@
     padding: 20px;
   }
 }
+/* Секция задач проекта */
+
+.project-details__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.project-details__tasks-title {
+  margin: 0;
+  color: #f4f1ea;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.project-details__tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Карточка задачи */
+
+.task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+
+  background: #141616;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.task-card:hover {
+  background: #191c1b;
+  border-color: rgba(214, 173, 108, 0.25);
+}
+
+.task-card__title {
+  margin: 0;
+  color: #f4f1ea;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.task-card__status {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(214, 173, 108, 0.1);
+  color: #d6ad6c;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Пустое состояние */
+
+.project-details__tasks-empty {
+  margin: 0;
+  padding: 40px 24px;
+
+  background: #141616;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+
+  color: #8b8f8b;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Адаптивность */
+
+@media (max-width: 700px) {
+  .project-details__tasks {
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .project-details__tasks-title {
+    font-size: 22px;
+  }
+
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+}
+.task-card__status--completed {
+  color: #81b59d;
+  background: rgba(129, 181, 157, 0.1);
+}
+
+.task-card__status--in-progress {
+  color: #d6ad6c;
+  background: rgba(214, 173, 108, 0.1);
+}
+
+.task-card__status--planned {
+  color: #8b8f8b;
+  background: rgba(139, 143, 139, 0.1);
+}
