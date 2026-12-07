@@ -1,5 +1,7 @@
 import { useParams, Link } from "react-router";
 import { projects } from "../data/projects";
+import { tasks } from "../data/tasks";
+import TaskCard from "../components/TaskCard";
 import "./ProjectDetailsPage.css";
 
 function ProjectDetailsPage() {
@@ -9,6 +11,9 @@ function ProjectDetailsPage() {
 
   const selectedProject = projects.find(
     (project) => project.id === numericProjectId,
+  );
+  const projectTasks = tasks.filter(
+    (task) => task.projectId === numericProjectId,
   );
 
   if (!selectedProject) {
@@ -67,6 +72,18 @@ function ProjectDetailsPage() {
               style={{ width: `${selectedProject.progress}%` }}
             />
           </div>
+        </div>
+      </div>
+      <div className="project-details__tasks">
+        <h2 className="project-details__tasks-title">Задачи проекта</h2>
+        <div className="project-details__tasks-list">
+          {projectTasks.length === 0 ? (
+            <p className="project-details__tasks-empty">
+              У проекта пока нет задач
+            </p>
+          ) : (
+            projectTasks.map((task) => <TaskCard key={task.id} task={task} />)
+          )}
         </div>
       </div>
     </section>
