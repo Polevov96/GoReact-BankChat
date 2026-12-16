@@ -6,10 +6,11 @@ import "./ProjectDetailsPage.css";
 import { useState } from "react";
 import type { TaskFilter } from "../types/task";
 import TaskFilters from "../components/TaskFilters";
+import TaskSearch from "../components/TaskSearch";
 
 function ProjectDetailsPage() {
   const [taskFilter, setTaskFilter] = useState<TaskFilter>("Все");
-
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const { projectId } = useParams();
 
   const numericProjectId = Number(projectId);
@@ -17,12 +18,17 @@ function ProjectDetailsPage() {
   const selectedProject = projects.find(
     (project) => project.id === numericProjectId,
   );
+
   const projectTasks = tasks.filter(
     (task) => task.projectId === numericProjectId,
   );
 
   const filteredTasks = projectTasks.filter((task) => {
-    return taskFilter === "Все" || task.status === taskFilter;
+    const matchesStatus = taskFilter === "Все" || task.status === taskFilter;
+    const matchesSearch = task.title
+      .toLowerCase()
+      .includes(searchQuery.trim().toLowerCase());
+    return matchesStatus && matchesSearch;
   });
 
   if (!selectedProject) {
@@ -86,13 +92,14 @@ function ProjectDetailsPage() {
       <div className="project-details__tasks">
         <h2 className="project-details__tasks-title">Задачи проекта</h2>
         <TaskFilters value={taskFilter} onChange={setTaskFilter} />
+        <TaskSearch value={searchQuery} onChange={setSearchQuery} />
 
         <div className="project-details__tasks-list">
           {filteredTasks.length === 0 ? (
             <p className="project-details__tasks-empty">
               {projectTasks.length === 0
                 ? "У проекта пока нет задач"
-                : "Нет задач с выбранным статусом"}
+                : "Нет задач по заданным условиям"}
             </p>
           ) : (
             filteredTasks.map((task) => <TaskCard key={task.id} task={task} />)
