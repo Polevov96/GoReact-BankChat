@@ -3,8 +3,13 @@ import { projects } from "../data/projects";
 import { tasks } from "../data/tasks";
 import TaskCard from "../components/TaskCard";
 import "./ProjectDetailsPage.css";
+import { useState } from "react";
+import type { TaskFilter } from "../types/task";
+import TaskFilters from "../components/TaskFilters";
 
 function ProjectDetailsPage() {
+  const [taskFilter, setTaskFilter] = useState<TaskFilter>("Все");
+
   const { projectId } = useParams();
 
   const numericProjectId = Number(projectId);
@@ -15,6 +20,10 @@ function ProjectDetailsPage() {
   const projectTasks = tasks.filter(
     (task) => task.projectId === numericProjectId,
   );
+
+  const filteredTasks = projectTasks.filter((task) => {
+    return taskFilter === "Все" || task.status === taskFilter;
+  });
 
   if (!selectedProject) {
     return (
@@ -76,13 +85,17 @@ function ProjectDetailsPage() {
       </div>
       <div className="project-details__tasks">
         <h2 className="project-details__tasks-title">Задачи проекта</h2>
+        <TaskFilters value={taskFilter} onChange={setTaskFilter} />
+
         <div className="project-details__tasks-list">
-          {projectTasks.length === 0 ? (
+          {filteredTasks.length === 0 ? (
             <p className="project-details__tasks-empty">
-              У проекта пока нет задач
+              {projectTasks.length === 0
+                ? "У проекта пока нет задач"
+                : "Нет задач с выбранным статусом"}
             </p>
           ) : (
-            projectTasks.map((task) => <TaskCard key={task.id} task={task} />)
+            filteredTasks.map((task) => <TaskCard key={task.id} task={task} />)
           )}
         </div>
       </div>
