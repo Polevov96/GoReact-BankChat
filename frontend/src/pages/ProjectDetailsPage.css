@@ -250,3 +250,24 @@
   color: #8b8f8b;
   background: rgba(139, 143, 139, 0.1);
 }
+.task-search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  background: #141616;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #f4f1ea;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 180ms ease;
+}
+
+.task-search::placeholder {
+  color: #8b8f8b;
+}
+
+.task-search:focus {
+  outline: 2px solid #d6ad6c;
+  outline-offset: 2px;
+}
