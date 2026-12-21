@@ -30,6 +30,8 @@ function ProjectDetailsPage() {
       .includes(searchQuery.trim().toLowerCase());
     return matchesStatus && matchesSearch;
   });
+  const totalTasksCount = projectTasks.length;
+  const filteredTasksCount = filteredTasks.length;
 
   if (!selectedProject) {
     return (
@@ -93,10 +95,12 @@ function ProjectDetailsPage() {
         <h2 className="project-details__tasks-title">Задачи проекта</h2>
         <TaskFilters value={taskFilter} onChange={setTaskFilter} />
         <TaskSearch value={searchQuery} onChange={setSearchQuery} />
-
+        <p className="project-details__tasks-count">
+          Найдено задач: {filteredTasksCount} из {totalTasksCount}
+        </p>
         <div className="project-details__tasks-list">
           {filteredTasks.length === 0 ? (
-            <p className="project-details__tasks-empty">
+            <p className="project-details__tasks-empty" aria-live="polite">
               {projectTasks.length === 0
                 ? "У проекта пока нет задач"
                 : "Нет задач по заданным условиям"}
