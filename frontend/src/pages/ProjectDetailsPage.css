@@ -271,3 +271,10 @@
   outline: 2px solid #d6ad6c;
   outline-offset: 2px;
 }
+.project-details__tasks-count {
+  margin: 0;
+  color: #8b8f8b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
