@@ -1,20 +1,20 @@
-import type { TaskFilterOption } from "../types";
+import type { TaskFilterOption } from "../types/task";
 
-export const TaskFilters: TaskFilterOption[] = [
+export const taskFilters: TaskFilterOption[] = [
   {
     value: "Все",
     label: "Все",
   },
   {
-    value: "Активный",
-    label: "Активные",
+    value: "Запланирована",
+    label: "Запланирована",
   },
   {
-    value: "На паузе",
-    label: "На паузе",
+    value: "В работе",
+    label: "В работе",
   },
   {
-    value: "Завершён",
+    value: "Завершена",
     label: "Завершённые",
   },
 ];
